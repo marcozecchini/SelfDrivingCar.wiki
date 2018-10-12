@@ -2,7 +2,7 @@ Driving in "automatic" mode the car within certain distances, measured with two 
 
 Every few milleseconds the car sends a set of values regarding the distance sensors measurements and a light sensor (LDR) measurement through the Xbee device installed on the top of Arduino. This information is received by another Xbee that is connected to the PC and that is shown into the Processing GUI.
 
-The code is written enrusing two versions:
+The code is written ensuring two versions:
 * The first not using the Arduino Libraries but it directly writes and reads directly using AVR commands.
 * The second one that uses Arduino Libraries, that makes the code more readable.
 In order to use Arduino libreries *#ifdef* precompilation directive should be accomplished or not.
