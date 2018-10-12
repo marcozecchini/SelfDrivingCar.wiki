@@ -1,0 +1,1 @@
+*setup()* is the first function called during the Arduino execution that, as the name suggests, has to perform the initial configuration of the board. As already explained in [Code Description]
