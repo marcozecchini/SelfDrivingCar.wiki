@@ -1,0 +1,19 @@
+Driving in "automatic" mode the car within certain distances, measured with two ultrasonic sensors HC-SR04, either goes straight or it goes closer an obstacle/wall on the left, if it is too far, or it goes farther if it is too close to it or if it has an obstacle in front it can avoid it. Driving in "no-automatic" version it is possible to send commands from the pc to go straight, turn left or right, stop the vehicle and enable/disable the reverse march.
+
+Every few milleseconds the car sends a set of values regarding the distance sensors measurements and a light sensor (LDR) measurement through the Xbee device installed on the top of Arduino. This information is received by another Xbee that is connected to the PC and that is shown into the Processing GUI.
+
+The code is written enrusing two versions:
+* The first not using the Arduino Libraries but it directly writes and reads directly using AVR commands.
+* The second one that uses Arduino Libraries, that makes the code more readable.
+In order to use Arduino libreries *#ifdef* precompilation directive should be accomplished or not.
+```
+#define WITHOUT_REGISTER
+
+#ifdef WITHOUT_REGISTER
+[Arduino libraries implementation]
+
+#else
+[AVR implementation]
+
+#endif
+```
