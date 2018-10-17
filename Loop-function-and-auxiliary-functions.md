@@ -73,5 +73,37 @@ ISR(ADC_vect)  // include the name of the interrupt vector
 ```
 
 ## sendMessage
+Last function involved is *sendMessage* that has the role of sending the data through the serial interface. Having properly set, as we explained in [Hardware](https://github.com/marcozecchini/SelfDrivingCar/wiki/Hardware) section, this bytes will be forwarded to the Xbee antenna that sends them.
+```C
+void sendMessage(int value){
+  long sum = 0; // Accumulate the checksum
 
+  // API frame Start Delimiter
+  USART_transmit(frameStartByte);
+  
+  // RF Data
+  USART_transmit((value >> 8) & 0xFF);  // ADC temperature reading (high byte)
+  USART_transmit(value & 0xFF);  // ADC temperature reading (low byte)
+  sum += ((value >> 8) & 0xFF)+(value & 0xFF); 
+
+    // RF Data 1 (Left sensor)
+  int dleft=int(distanceLeft);
+  USART_transmit((dleft >> 8) & 0xFF);  // left distance reading (high byte)
+  USART_transmit(dleft & 0xFF);  // left distance reading (low byte)
+  sum += ((dleft >> 8) & 0xFF)+(dleft & 0xFF);
+   
+  // RF Data 2 (Front sensor)
+  int dfront=int(distanceFront);
+  USART_transmit((dfront >> 8) & 0xFF);  // left distance reading (high byte)
+  USART_transmit(dfront & 0xFF);  // left distance reading (low byte)
+  sum += ((dfront >> 8) & 0xFF)+(dfront & 0xFF); 
+  
+  // Checksum = 0xFF - the 8 bit sum of bytes from offset 3 (Frame Type) to this byte.
+  USART_transmit( 0xFF - ( sum & 0xFF));
+
+  // Pause to let the microcontroller settle down if needed
+  delay(50);  
+}
+```
+Let' s take a look of how the message is formatted. After having initialized a variable that will take care of the message checksum, a "start" byte is sent. Follow, the high byte of the LDR measurement, the low byte of it, the high byte of left distance sensor, and so on as the snippet code above shows. Last byte sent is calculated from `0xFF - (sum & 0xFF)` that will constitute the checksum byte.
 
