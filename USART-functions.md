@@ -25,3 +25,69 @@ The device is configured in this way:
 * No Double Speed (```U2X0```), Multi-processor Communication Mode disabled (```MPCM0```)
 * Interrupts receiver enabled (```RXCIE0```), transmitter disabled (```TXCIE0```), 8 bit character size.
 * Asynchronous operation, no parity, 1 stop bit, 8 bit character size
+
+## USART_trasmit
+The following function is used to trasmit data through the UART interface. 
+```C
+void USART_transmit(char data)
+{
+  while((UCSR0A & (1<<UDRE0))==0x00); 
+  UDR0 = data; //load data to UDR for transmission
+}
+```
+First you have to make sure UART is ready to transmit new data. USART Data Register Empty `UDRE0`, which belongs to `UCSR0A` register, is set when the UDR0 register is empty and new data can be transmitted: so the code waits until this happen. Then, `UDR0`, the USART data register, register is filled with the data we want to transmit.
+
+## USART_RX_vect
+Reading data through the serial interface is made using an interrupt and then depending on the received character different actions are made (set the speed, change the direction of the vehicle, passing from automatic to manual and viceversa).
+
+Once again the read works interacting with the USART data register, `UDR0`.
+```C
+ISR(USART_RX_vect) {
+  char ch = UDR0; // read incoming byte to clear interrupt flag (ATmega328P datasheet, section 20.11)
+  byte frametype = UDR0;
+  if(!automatic)  
+    {
+      if ( ch == 'W')
+      {      
+        set_speed(255,255);     
+      }   
+      else if  ( ch == 'S')
+      {        
+        set_speed(0,0);     
+      }
+      else if  ( ch == 'A')
+      {     
+        set_speed(140,255);     
+      }
+      else if  ( ch == 'D')
+      {     
+
+        set_speed(255,140);     
+      }
+      else if( ch == 'B')
+      {
+        set_speed(0,0);
+        if (!back)
+        {
+          back = true;
+          towardsBack();
+        }
+        else
+        {
+          back = false;
+          towardsFront();
+        }
+      }
+      else if  ( ch == 'P')
+      { 
+        automatic=true;     
+      }
+     }
+    else if  ( ch == 'O')
+    { 
+      automatic=false;   
+      set_speed(0,0);   
+    }
+}
+```
+
