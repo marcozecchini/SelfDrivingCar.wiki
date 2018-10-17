@@ -107,3 +107,18 @@ void sendMessage(int value){
 ```
 Let' s take a look of how the message is formatted. After having initialized a variable that will take care of the message checksum, a "start" byte is sent. Follow, the high byte of the LDR measurement, the low byte of it, the high byte of left distance sensor, and so on as the snippet code above shows. Last byte sent is calculated from `0xFF - (sum & 0xFF)` that will constitute the checksum byte.
 
+## towardsFront and towardsBack
+These function are twin functions that set motors to go front or go back: this is simply done setting as HIGH or LOW properly the pins.
+```C
+void towardsFront(){
+  #ifdef WITHOUT_REGISTER
+  digitalWrite(left_motor_1, HIGH);
+  digitalWrite(left_motor_2, LOW);
+  digitalWrite(right_motor_1, HIGH);
+  digitalWrite(right_motor_2, LOW);
+  #else
+  PORTD = 1<<P_left_motor_enable_pin | 1<<P_left_motor_1 | 0<<P_left_motor_2;
+  PORTB = 1<<P_right_motor_enable_pin | 1<<P_right_motor_1 | 0<<P_right_motor_2;
+  #endif
+}
+```
