@@ -4,3 +4,4 @@
     * [Setup function](https://github.com/marcozecchini/SelfDrivingCar/wiki/Setup()-function)
     * [USART functions](https://github.com/marcozecchini/SelfDrivingCar/wiki/USART-functions)
     * [Loop function and auxiliary functions](https://github.com/marcozecchini/SelfDrivingCar/wiki/Loop-function-and-auxiliary-functions)
+- [Xbee configuration](https://github.com/marcozecchini/SelfDrivingCar/wiki/Xbee-configuration)
